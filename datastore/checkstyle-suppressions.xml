@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE suppressions PUBLIC
+        "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+        "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+
+<suppressions>
+    <!-- Sample application published for users to copy: no api/internal/private_ package split -->
+    <suppress checks="PackageName" files=".*\.java"/>
+    <!-- Published sample: it does not carry the proprietary ActiveViam header -->
+    <suppress checks="RegexpHeader" files=".*\.java"/>
+</suppressions>

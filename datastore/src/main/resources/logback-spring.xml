@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ (C) ActiveViam 2026
+  ~  ALL RIGHTS RESERVED. This material is the CONFIDENTIAL and PROPRIETARY
+  ~  property of ActiveViam. Any unauthorized use,
+  ~  reproduction or transfer of this material is strictly prohibited
+  ~
+  -->
+
+<!-- For the Logback configuration options, see https://logback.qos.ch/manual/configuration.html -->
+<configuration debug="false">
+
+	<appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder>
+			<pattern>%n%date{yyyy-MM-dd HH:mm:ss.SSS z} %relative [%thread] %logger - %level: %message
+				%throwable
+			</pattern>
+		</encoder>
+	</appender>
+
+	<root level="INFO">
+		<appender-ref ref="STDOUT"/>
+	</root>
+
+	<!-- Applies the levels defined in this file to the java.util.logging (JUL) loggers.
+		This listener must come last, after all the loggers are defined. -->
+
+	<contextListener class="ch.qos.logback.classic.jul.LevelChangePropagator">
+		<resetJUL>true</resetJUL>
+	</contextListener>
+</configuration>
